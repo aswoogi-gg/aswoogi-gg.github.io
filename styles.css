@@ -124,4 +124,89 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:root {
+  color-scheme: dark;
+  --bg: #07100d;
+  --panel: #0c1c16;
+  --text: #e6f4ec;
+  --muted: #9bb4a6;
+  --accent: #45f08a;
+  --line: rgba(69, 240, 138, .22);
+}
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; }
+.site-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 1.25rem 2rem;
+}
+.brand { font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+.accent { color: var(--accent); }
+.site-nav { display: flex; gap: 1.5rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); }
+.menu-toggle { display: none; }
+main { margin: 0 auto; max-width: 1120px; padding: 0 2rem; }
+.hero { align-items: center; display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(260px, 400px); min-height: 68vh; padding: 12vh 0 6rem; }
+.hero-copy { position: relative; z-index: 1; }
+.hero-art { justify-self: end; max-width: 400px; }
+.hero-visual { display: block; height: auto; max-width: 100%; width: 100%; }
+.eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .18em; margin: 0 0 1rem; }
+h1, h2 { line-height: 1.1; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(4rem, 13vw, 9rem); letter-spacing: -.08em; }
+h2 { font-size: clamp(2rem, 5vw, 4rem); }
+.intro, .section > p:not(.eyebrow) { color: var(--muted); max-width: 42rem; }
+.section { border-top: 1px solid var(--line); padding: 6rem 0; }
+.experience-card, .game-shell { background: var(--panel); border: 1px solid var(--line); max-width: 42rem; padding: 1.5rem; }
+.experience-card { align-items: end; display: flex; justify-content: space-between; margin-top: 2rem; }
+.experience-card strong, .game-toolbar strong { display: block; font-size: 1.4rem; }
+.experience-card p { color: var(--muted); margin: 0; }
+.card-label { color: var(--accent); display: block; font-size: .7rem; letter-spacing: .16em; margin-bottom: .35rem; }
+.card-meta, .game-help { color: var(--muted); font-size: .85rem; }
+.game-shell { margin-top: 2rem; }
+.arkanoid-shell { background: var(--panel); border: 1px solid var(--line); margin-top: 2rem; max-width: 42rem; padding: 1.5rem; }
+.arkanoid-heading, .arkanoid-toolbar { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
+.arkanoid-heading h3 { margin: 0; }
+.arkanoid-toolbar { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+#arkanoid-board { background: #06100b; border: 1px solid var(--line); display: block; height: min(100%, 400px); image-rendering: pixelated; margin: 1rem auto; max-width: 100%; width: 400px; }
+.arkanoid-touch { display: flex; gap: .75rem; justify-content: center; margin-top: 1rem; }
+.arkanoid-touch button { background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer; padding: .65rem 1rem; touch-action: none; }
+.arkanoid-touch button:active { background: var(--accent); color: var(--bg); }
+.game-toolbar, .game-actions { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
+.game-status { color: var(--muted); min-height: 1.6em; }
+#game-board { background: #06100b; border: 1px solid var(--line); display: block; height: min(100%, 400px); image-rendering: pixelated; margin: 1rem auto; max-width: 100%; width: 400px; }
+.game-button { background: transparent; border: 1px solid var(--accent); color: var(--accent); cursor: pointer; padding: .55rem .85rem; }
+.game-button:hover, .game-button:focus-visible { background: var(--accent); color: var(--bg); }
+.game-button:disabled { cursor: not-allowed; opacity: .45; }
+.touch-controls { display: grid; gap: .45rem; grid-template-columns: repeat(3, 1fr); margin: 1rem auto 0; max-width: 13rem; }
+.touch-controls button { aspect-ratio: 1; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 1.1rem; }
+.touch-controls button:active { background: var(--accent); color: var(--bg); }
+.site-footer { color: var(--muted); margin: 0 auto; max-width: 1120px; padding: 2rem; }
+
+@media (max-width: 640px) {
+  .site-header, main, .site-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .menu-toggle { background: transparent; border: 1px solid var(--line); color: var(--text); display: block; padding: .5rem .75rem; }
+  .site-nav { background: var(--panel); display: none; flex-direction: column; gap: .75rem; left: 1.25rem; padding: 1rem; position: absolute; right: 1.25rem; top: 4.5rem; }
+  .site-nav.is-open { display: flex; }
+  .hero { display: block; min-height: 58vh; padding-top: 12vh; }
+  .hero-art { margin: 3rem auto 0; max-width: 320px; }
+  .section { padding: 4rem 0; }
+  .experience-card { align-items: start; flex-direction: column; gap: .75rem; }
+  .arkanoid-heading, .arkanoid-toolbar { align-items: start; flex-direction: column; }
+  .arkanoid-toolbar { width: 100%; }
+  .arkanoid-touch button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
